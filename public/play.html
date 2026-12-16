@@ -1,1 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b12">
+<title>SPATIAL GRAFFITI</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff2d95'/></svg>">
+</head>
+<body class="phone">
+<div id="status" hidden></div>
 
+<section id="join" class="center">
+  <form class="card" id="join-form">
+    <h1 class="logo">SPATIAL <span>GRAFFITI</span></h1>
+    <label><span data-i18n="code"></span>
+      <input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" dir="ltr" placeholder="000000"></label>
+    <label><span data-i18n="yourName"></span><input id="name" maxlength="20" required></label>
+    <label class="row between"><span data-i18n="yourColor"></span><input type="color" id="mycolor"></label>
+    <button class="primary big" data-i18n="join"></button>
+    <button type="button" id="scan" data-i18n="scan"></button>
+    <video id="video" playsinline muted hidden></video>
+    <button type="button" class="lang">العربية / English</button>
+  </form>
+</section>
+
+<section id="pad" hidden>
+  <header class="row between">
+    <span class="row"><i id="dot"></i><b id="who"></b><small id="roomno" dir="ltr"></small></span>
+    <span class="row"><button class="lang">ع/EN</button><button id="leave" data-i18n="leave"></button></span>
+  </header>
+  <div id="mini"><canvas id="bg"></canvas><canvas id="ink"></canvas><i id="aim"></i></div>
+  <nav class="tabs">
+    <button data-tab="draw" class="on" data-i18n="draw"></button>
+    <button data-tab="brush" data-i18n="brush"></button>
+    <button data-tab="color" data-i18n="color"></button>
+    <button data-tab="bgs" data-i18n="backgrounds"></button>
+    <button data-tab="art" data-i18n="gallery"></button>
+  </nav>
+
+  <div data-pane="draw" class="pane">
+    <button id="enable" class="primary" data-i18n="enableMotion" hidden></button>
+    <p id="nosensor" class="warn" data-i18n="noSensor" hidden></p>
+    <button id="draw" class="drawbtn"></button>
+    <button id="calibrate" data-i18n="calibrate"></button>
+    <div class="row grow"><button id="undo" data-i18n="undo"></button><button id="redo" data-i18n="redo"></button><button id="clear" data-i18n="clear"></button></div>
+    <label class="check"><input type="checkbox" id="hold"> <span data-i18n="holdMode"></span></label>
+    <label><span data-i18n="sensitivity"></span><input type="range" id="sens" min="0.4" max="2.5" step="0.05"></label>
+    <label><span data-i18n="smoothing"></span><input type="range" id="smooth" min="0" max="1" step="0.05"></label>
+    <label class="check"><input type="checkbox" id="shake"> <span data-i18n="shake"></span></label>
+    <details><summary data-i18n="touchpad"></summary><div id="touch"></div></details>
+  </div>
+  <div data-pane="brush" class="pane" hidden>
+    <div id="brushes" class="brushes"></div>
+    <label><span><span data-i18n="size"></span>: <b id="size-val"></b></span><input type="range" id="size" min="2" max="140"></label>
+    <label><span><span data-i18n="opacity"></span>: <b id="alpha-val"></b></span><input type="range" id="alpha" min="0.05" max="1" step="0.05"></label>
+  </div>
+  <div data-pane="color" class="pane" hidden></div>
+  <div data-pane="bgs" class="pane" hidden></div>
+  <div data-pane="art" class="pane" hidden>
+    <label class="check"><input type="checkbox" id="with-bg" checked> <span data-i18n="withBg"></span></label>
+    <div class="row grow"><button id="save" class="primary" data-i18n="save"></button><button id="download" data-i18n="download"></button><button id="share" data-i18n="share"></button></div>
+    <div id="gallery" class="gallery"></div>
+  </div>
+</section>
+<script type="module" src="/js/play.js"></script>
+</body></html>
