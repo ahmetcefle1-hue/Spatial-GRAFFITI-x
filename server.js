@@ -6,7 +6,7 @@ const path = require('path');
 const os = require('os');
 const zlib = require('zlib');
 const { WebSocketServer } = require('ws');
-const { Hub } = require('./lib/rooms');
+const { Hub } = require('./rooms');
 
 const PUBLIC = path.join(__dirname, 'public');
 const MIME = {
