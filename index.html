@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b12">
+<title>SPATIAL GRAFFITI</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff2d95'/></svg>">
+</head>
+<body class="center">
+<main class="card">
+  <h1 class="logo">SPATIAL <span>GRAFFITI</span></h1>
+  <p data-i18n="tagline"></p>
+  <a class="btn primary big" href="/tv" data-i18n="asTv"></a>
+  <a class="btn big" href="/play" data-i18n="asPhone"></a>
+  <button id="lang">العربية / English</button>
+</main>
+<script type="module">
+  import { $, translate, toggleLang } from '/js/common.js';
+  translate();
+  $('#lang').onclick = toggleLang;
+</script>
+</body></html>

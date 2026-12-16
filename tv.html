@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b12">
+<title>SPATIAL GRAFFITI</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23ff2d95'/></svg>">
+</head>
+<body class="tv">
+<div id="status" hidden></div>
+
+<section id="lobby" class="center">
+  <div class="card">
+    <h1 class="logo">SPATIAL <span>GRAFFITI</span></h1>
+    <p data-i18n="tagline"></p>
+    <button id="create" class="primary big" data-i18n="create"></button>
+    <button id="resume" class="big" hidden></button>
+    <button class="lang">العربية / English</button>
+  </div>
+</section>
+
+<section id="room" hidden>
+  <div id="stage-wrap">
+    <div id="stage">
+      <canvas id="bg"></canvas>
+      <canvas id="ink"></canvas>
+      <div id="cursors"></div>
+      <div id="join-card">
+        <canvas class="qr"></canvas>
+        <div>
+          <span data-i18n="code"></span>
+          <b class="code"></b>
+          <small data-i18n="scanToJoin"></small>
+          <small class="url" dir="ltr"></small>
+          <em data-i18n="waiting"></em>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button id="menu" data-i18n="menu"></button>
+  <aside id="panel">
+    <div class="row between">
+      <h2 class="logo small">SPATIAL <span>GRAFFITI</span></h2>
+      <button id="hide">✕</button>
+    </div>
+    <div class="join">
+      <canvas class="qr"></canvas>
+      <div><span data-i18n="code"></span><b class="code"></b><small class="url" dir="ltr"></small></div>
+    </div>
+    <nav class="tabs">
+      <button data-tab="players" class="on"><span data-i18n="players"></span> <b id="count">0/10</b></button>
+      <button data-tab="bgs" data-i18n="backgrounds"></button>
+      <button data-tab="art" data-i18n="gallery"></button>
+    </nav>
+    <div data-pane="players">
+      <ul id="players"></ul>
+      <label class="check"><input type="checkbox" id="locked"> <span data-i18n="lock"></span></label>
+      <label class="check"><input type="checkbox" id="shared"> <span data-i18n="shared"></span></label>
+    </div>
+    <div data-pane="bgs" hidden></div>
+    <div data-pane="art" hidden></div>
+    <div class="actions">
+      <button id="undo" data-i18n="undo"></button>
+      <button id="redo" data-i18n="redo"></button>
+      <button id="clear" data-i18n="clear"></button>
+      <button id="new" data-i18n="newBoard"></button>
+      <button id="save" class="primary" data-i18n="save"></button>
+      <button id="share" data-i18n="share"></button>
+      <label class="check wide"><input type="checkbox" id="with-bg" checked> <span data-i18n="withBg"></span></label>
+      <button id="full" data-i18n="fullscreen"></button>
+      <button class="lang">ع / EN</button>
+      <button id="close" class="danger wide" data-i18n="endRoom"></button>
+    </div>
+  </aside>
+</section>
+<script type="module" src="/js/tv.js"></script>
+</body></html>
