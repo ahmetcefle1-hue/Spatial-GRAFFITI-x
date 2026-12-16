@@ -53,8 +53,10 @@ function createServer(opts = {}) {
     }
     // Any image dropped into public/backgrounds shows up in the library.
     if (url === '/api/backgrounds') {
-      const files = fs.readdirSync(path.join(PUBLIC, 'backgrounds'))
-        .filter(f => /\.(png|jpe?g|webp|svg)$/i.test(f)).sort();
+      const bgDir = path.join(PUBLIC, 'backgrounds');
+const files = fs.existsSync(bgDir)
+  ? fs.readdirSync(bgDir).filter(f => /\.(png|jpe?g|webp|svg)$/i.test(f)).sort()
+  : [];
       return send(req, res, 200, MIME['.json'], JSON.stringify(files));
     }
     let file;
